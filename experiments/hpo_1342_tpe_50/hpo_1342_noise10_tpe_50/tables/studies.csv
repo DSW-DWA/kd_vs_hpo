@@ -1,0 +1,2 @@
+study_name,sampler,pruner,arch_row,arch_index,complete_trials,pruned_trials,total_train_flops,total_validation_flops,total_study_flops,best_val_acc1,best_trial_id
+arch_1342__tpe_none,tpe,none,6,1342,50,0,33201446400000000,1229683200000000,34431129600000000,67.41999983787537,18

@@ -1,0 +1,97 @@
+{
+  "device": "cuda",
+  "calflops_version": "0.3.2",
+  "experiment": {
+    "train": {
+      "batch_size": 256,
+      "num_workers": 2,
+      "validation_fraction": 0.1,
+      "momentum": 0.9,
+      "grad_clip_norm": 5.0,
+      "seed": 42,
+      "deterministic": true,
+      "amp": true,
+      "train_step_multiplier": 3.0,
+      "data_root": "/workspace/projects/kd_vs_hpo/data",
+      "checkpoint_dir": "/workspace/projects/kd_vs_hpo/outputs/hpo_1342_noise30_tpe_50/checkpoints",
+      "log_dir": "/workspace/projects/kd_vs_hpo/outputs/hpo_1342_noise30_tpe_50/runs"
+    },
+    "search_space": {
+      "lr": [
+        1e-05,
+        0.3
+      ],
+      "weight_decay": [
+        1e-07,
+        0.005
+      ],
+      "batch_size": [
+        16,
+        512
+      ],
+      "batch_size_step": 16,
+      "momentum": [
+        0.0,
+        0.9
+      ],
+      "initial_batch_size": 256,
+      "initial_momentum": 0.9,
+      "grid_momentum": [
+        0.0,
+        0.45,
+        0.9
+      ],
+      "initial_lr": 0.1,
+      "initial_weight_decay": 0.0005,
+      "grid_lr": [
+        0.09,
+        0.1,
+        0.11
+      ],
+      "grid_weight_decay": [
+        0.00045,
+        0.0005,
+        0.00055
+      ]
+    },
+    "optuna": {
+      "n_trials": 50,
+      "max_epochs": 200,
+      "samplers": [
+        "tpe"
+      ],
+      "pruners": [
+        "none"
+      ],
+      "startup_trials": 5,
+      "min_resource": 10,
+      "reduction_factor": 3,
+      "fixed_trial_seed": true,
+      "fresh_dataloaders_per_trial": true
+    },
+    "architectures_path": "/workspace/projects/kd_vs_hpo/experiments/nats_architectures_7.json",
+    "output_dir": "/workspace/projects/kd_vs_hpo/outputs/hpo_1342_noise30_tpe_50",
+    "arch_rows": [
+      6
+    ],
+    "num_processes": 1,
+    "gpu_ids": null,
+    "device": "auto",
+    "imported_trials": [],
+    "label_noise": 0.3
+  },
+  "architecture_costs": [
+    {
+      "arch_row": 6,
+      "arch_index": 1342,
+      "forward_flops_per_sample": 24593664,
+      "params": 101306
+    }
+  ],
+  "flops_tracker": {
+    "mode": "silent",
+    "budget": 34431375536640000,
+    "spent": 34431375536640000,
+    "remaining": 0
+  }
+}
