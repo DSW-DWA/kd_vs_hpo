@@ -85,6 +85,10 @@ class RunResult:
         return [t.seed for t in self.teachers]
 
     @property
+    def teacher_spent_flops(self) -> list[int | None]:
+        return [t.spent_flops for t in self.teachers]
+
+    @property
     def dataset(self) -> str | None:
         return self.params.get("general", {}).get("dataset")
 
@@ -135,6 +139,7 @@ class RunResult:
             row["teacher_test_accs"] = self.teacher_test_accs
             row["teacher_arch_idxs"] = [t.arch_idx for t in self.teachers]
             row["teacher_seeds"] = self.teacher_seeds
+            row["teacher_spent_flops"] = self.teacher_spent_flops
         if include_ensemble:
             row["ensemble_test_acc"] = self.ensemble_test_acc
         row["spent_flops"] = self.spent_flops
@@ -247,7 +252,7 @@ class RunResult:
                     )
                 )
 
-            if len(teacher_modules) > 1:
+            if teacher_modules:
                 ensemble_module = TeacherEnsemble(teacher_modules)
                 ensemble_test_acc = score_ensemble_on_validation(
                     ensemble_module, test_loader, device, num_classes
